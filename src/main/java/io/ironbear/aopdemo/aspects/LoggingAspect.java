@@ -13,7 +13,8 @@ import org.springframework.stereotype.Controller;
 public class LoggingAspect {
 
     // Spel
-    @Around("execution(public void io.ironbear.aopdemo.service.AopService.logic())")
+//    @Around("execution(public void io.ironbear.aopdemo.service.AopService.logic())")
+    @Around("@annotation(io.ironbear.aopdemo.config.Logging)")
     public Object around(ProceedingJoinPoint joinPoint) throws Throwable{
 
         log.info("[LoggingAspect] 횡돤 관심사 로깅 시작");
